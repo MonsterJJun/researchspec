@@ -124,19 +124,6 @@ The validator checks required fields, IDs, claim coverage, dependency cycles, fa
 
 Six [behavioral cases](evals/cases.json) and an [evaluation protocol](evals/README.md) are provided to compare answers with and without the skill using the same model and tools. Score falsifiability, fair controls, decision value, uncertainty, feasibility and critical failures. Record token usage and latency rather than assuming that a longer plan is better.
 
-## Related projects
-
-| Project | Focus | ResearchSpec's narrower scope |
-|---|---|---|
-| [REA](https://github.com/morluto/rea) | Evidence-driven reverse engineering via MCP/CLI | Research-methodology guidance, not reverse engineering |
-| [Superpowers](https://github.com/obra/superpowers) | Structured software-engineering skills and review | Claim-driven scientific experiment planning |
-| [Matt Pocock Skills](https://github.com/mattpocock/skills) | Engineering specs, interviews and research workflows | Experiment rationale and outcome decisions |
-| [Anthropic Skills](https://github.com/anthropics/skills) | Skill authoring and iterative evaluation | A domain-specific research planning skill |
-| [autoresearch](https://github.com/karpathy/autoresearch) | Autonomous bounded training experiments | Human-approved design before execution |
-| [AI Scientist](https://github.com/SakanaAI/AI-Scientist) | Automated discovery, experimentation and writing | A small, portable, planning-only component |
-
-These are inspirations and related systems, not dependencies or evidence of novelty. ResearchSpec is an independent project, not affiliated with any of these authors or organizations.
-
 ## References
 
 Public methodology sources (not private lab protocols):
