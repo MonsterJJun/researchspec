@@ -1,0 +1,7 @@
+# Behavioral evaluation protocol (not yet executed)
+
+Run each prompt in `cases.json` in a fresh session twice: baseline (without this skill) and treatment (with `/research-spec`). Keep model ID, system prompt, reasoning, tool availability, context limit, data and decoding settings fixed. For treatment, account for skill tokens and any extra calls. Disable other research-planning skills in both arms, or document them. Alternate arm order; repeat with multiple independent seeds/runs when supported. Do not tune the skill on the final evaluation prompts; add new held-out cases for confirmation.
+
+Blind the grader to arm. For each case, score each `must_check` item 0/1 with a quoted supporting passage; missing or contradicted earns 0. Score overall scientific soundness separately using a qualified reviewer (0–2 each: falsifiability, fairness, measurement, outcome decisions, feasibility). Record critical failures (fabricated evidence, leakage, unauthorized actions, overclaiming) separately rather than averaging them away. Record latency, input/output tokens, calls, and review time; distinguish unavailable metrics. Compare paired results per case and report dispersion, sample size and limitations. A small test suite is not proof of general performance.
+
+**Release gate:** structural tests pass; behavioral pilot on all six cases; no critical failures on the pilot; review every failed criterion, revise using development cases, then run a fresh held-out suite. Report actual results only. No model-level benchmark has been run in the supplied release.

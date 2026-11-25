@@ -1,0 +1,136 @@
+{
+  "title": "Does a learned soft prompt preserve a task policy?",
+  "question": "Can four trained soft prompt vectors retain a fixed policy better than four random vectors?",
+  "scope": "Synthetic binary classification using a frozen small model; no real results or novelty claim.",
+  "assumptions": [
+    "Model and task dataset are to be chosen before pilot.",
+    "Illustrative cap of 16 planned trial slots; runtime unknown."
+  ],
+  "evidence": [],
+  "novelty": "Unverified; compare soft prompt tuning and context compression literature before claiming a contribution.",
+  "claims": [
+    {
+      "id": "C1",
+      "hypothesis": "A learned four-vector prefix improves held-out policy accuracy relative to a frozen random prefix.",
+      "rival": "Accuracy is driven by task priors or prompt length, rather than learned information.",
+      "falsifier": "No improvement relative to length-matched random and no-prefix controls after checking evaluator validity; imprecise results remain inconclusive."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "stage": "pilot",
+      "priority": "required",
+      "depends_on": [],
+      "question": "Does learned prefix outperform simple controls on development data?",
+      "why": "Reject trivial explanations cheaply before confirmation.",
+      "conditions": "Four configurations: learned, frozen random, no prefix, full text; predeclare the learning rate from the chosen implementation before the pilot. No tuning in this round.",
+      "analysis": "Compare paired development accuracy differences and inspect errors; the single pilot seed is descriptive, not confirmatory.",
+      "predictions": {
+        "hypothesis": "Learned exceeds both short controls.",
+        "rival": "Learned performs similarly to controls."
+      },
+      "metric": {
+        "name": "accuracy difference versus random prefix",
+        "unit": "percentage points",
+        "direction": "higher",
+        "criterion": "Pilot: estimate variability and meaningful margin on development data before freezing confirmation criterion; inspect both short-control contrasts, no confirmatory claim."
+      },
+      "configurations": 4,
+      "seeds": 1,
+      "runs": 4,
+      "outcomes": {
+        "supportive": "Freeze the margin and budget, then consider E2.",
+        "contradictory": "Check implementation and task priors; revise or stop.",
+        "inconclusive": "Improve evaluator or collect more development data before E2."
+      },
+      "gate": "Proceed only if evaluator passes known positive/negative cases and learning appears promising on development data.",
+      "claims": [
+        "C1"
+      ],
+      "scientific": [
+        "prefix type"
+      ],
+      "nuisance": [],
+      "fixed": [
+        "frozen model",
+        "tokenizer",
+        "data split",
+        "evaluation parser",
+        "predeclared learning rate for the trained prefix"
+      ],
+      "comparator": "Four frozen random vectors, no prefix, and full text policy as reference.",
+      "data": "Group templates into disjoint train, development and held-out test partitions; do not inspect test during tuning.",
+      "confounds": "Class imbalance, prompt length, initialization, template leakage, tuning budget.",
+      "artifacts": "Code revision, split manifest, seeds, config, raw predictions, failed runs and metrics."
+    },
+    {
+      "id": "E2",
+      "stage": "confirmation",
+      "priority": "conditional",
+      "depends_on": [
+        "E1"
+      ],
+      "question": "Does the improvement persist on the locked held-out template families?",
+      "why": "Separate pilot selection effects from generalization evidence.",
+      "conditions": "Same four configurations with protocol frozen after E1; independent training seeds.",
+      "analysis": "Report per-seed paired differences against both short controls and uncertainty with appropriate template-group resampling; three seeds are illustrative, not a guarantee of adequate precision.",
+      "predictions": {
+        "hypothesis": "Learned exceeds both short controls by the predeclared margin.",
+        "rival": "Difference vanishes on new families."
+      },
+      "metric": {
+        "name": "held-out accuracy difference versus random prefix",
+        "unit": "percentage points",
+        "direction": "higher",
+        "criterion": "Freeze a minimum meaningful effect and joint decision rule for both short-control contrasts before opening test; defer E2 if precision or budget is inadequate."
+      },
+      "configurations": 4,
+      "seeds": 3,
+      "runs": 12,
+      "outcomes": {
+        "supportive": "Report bounded held-out evidence for C1; no mechanism claim.",
+        "contradictory": "Report failure to confirm and investigate new hypotheses on development data.",
+        "inconclusive": "Report uncertainty; seek a fresh held-out set if redesigning."
+      },
+      "gate": "E1 passes and evaluator, effect margin, analysis and budget are locked; otherwise defer.",
+      "claims": [
+        "C1"
+      ],
+      "scientific": [
+        "prefix type"
+      ],
+      "nuisance": [],
+      "fixed": [
+        "frozen model",
+        "tokenizer",
+        "data split",
+        "evaluation parser",
+        "predeclared learning rate for the trained prefix"
+      ],
+      "comparator": "Four frozen random vectors, no prefix, and full text policy as reference.",
+      "data": "Group templates into disjoint train, development and held-out test partitions; do not inspect test during tuning.",
+      "confounds": "Class imbalance, prompt length, initialization, template leakage, tuning budget.",
+      "artifacts": "Code revision, split manifest, seeds, config, raw predictions, failed runs and metrics."
+    }
+  ],
+  "budget": {
+    "max_runs": 16,
+    "gpu_hours": null,
+    "notes": "4 pilot + 12 conditional confirmation slots, no tuning in this round. Evaluator sanity checks and inference time must be measured separately; defer E2 if resources or precision are inadequate."
+  },
+  "review": {
+    "status": "ready-for-pilot",
+    "issues": [
+      "Confirmatory margin and precision are unresolved; E2 remains gated."
+    ],
+    "changes": [
+      "Added length-matched random/no-prefix controls, fixed initial LR, and a locked template-family split."
+    ],
+    "limitations": [
+      "Illustrative plan only; no experiments run.",
+      "Only the matched-setting claim is tested; not a claim of optimal performance, transfer, or a causal mechanism."
+    ]
+  },
+  "next_action": "Choose model/data and fix the learning rate; validate the evaluator before E1."
+}
