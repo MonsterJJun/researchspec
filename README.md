@@ -4,10 +4,11 @@
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-5865F2)](https://agentskills.io/specification)
 ![Python](https://img.shields.io/badge/optional%20validator-Python%203.9%2B-3776AB)
-![Status](https://img.shields.io/badge/status-preview-orange)
+![Version](https://img.shields.io/badge/version-0.2.0-2ea44f)
+![Status](https://img.shields.io/badge/status-structural%20preview-orange)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-ResearchSpec is a research-design skill for AI coding agents and local LLMs. Give it a research problem and your proposed approach. Get a **falsifiable research plan** with controlled experiments, explicit reasons for running each one, and decisions for every possible outcome.
+ResearchSpec is a research-design skill for AI coding agents and local LLMs. Give it a candidate topic or approach. It first scopes and verifies related work to identify a bounded gap, then helps define a **falsifiable research problem and plan** with fair controls, explicit reasons for each experiment, and decisions for every outcome. It also supports other empirical domains and follow-ups to existing research.
 
 It is not an autonomous scientist, a literature-search guarantee, or a paper generator. It helps a researcher decide *what to learn next* before spending compute.
 
@@ -19,17 +20,21 @@ A list of experiments is not a research plan. Each run should answer a question,
 
 ```mermaid
 flowchart LR
-    A[Research idea] --> B[Claims and rival hypotheses]
-    B --> C[Minimal discriminative pilot]
-    C --> D{Evidence and decision gate}
-    D -->|Support| E[Controlled or held-out study]
-    D -->|Contradict| F[Revise or stop]
-    D -->|Uncertain| G[Improve measurement]
-    F --> B
-    G --> C
-    E --> H[Evidence-bounded conclusions]
+    A[Candidate topic and search scope] --> B[Search and verify recent and seminal work]
+    B --> C[Compare methods, findings, limits and trends]
+    C --> D{Gap and overlap review}
+    D -->|Overlap| E[Reframe as replication or stop]
+    D -->|Access incomplete| F[Provisional question; novelty unverified]
+    D -->|Bounded support| G[Contribution and testable problem]
+    F --> H[Conditional claims and pilot]
+    G --> H
+    H --> I[Competing hypotheses and fair minimal tests]
+    I --> J{Critical review and decision gates}
+    J -->|Revise, at most two passes| I
+    J --> K[Plan and limits; no execution implied]
 ```
 
+- **Evidence-first:** record real queries, source IDs, access and locators; verify primary findings, compare nearest work, seek counterexamples and mark uncertain novelty.
 - **Claim-to-experiment traceability:** every substantive claim has a direct test.
 - **Outcome-aware design:** every experiment explains supportive, contradictory, and inconclusive outcomes.
 - **Fair comparisons:** distinguish scientific, nuisance, and fixed factors, and separate matched-setting comparisons from equal-budget tuning.
@@ -41,7 +46,7 @@ flowchart LR
 
 ### Hermes Agent
 
-Download and extract this repository's archive, then run from the repository root:
+Download and extract [v0.2.0](https://github.com/MonsterJJun/researchspec/releases/tag/v0.2.0) (or clone and check out the desired tag after release), then run from the repository root:
 
 ```bash
 mkdir -p ~/.hermes/skills
@@ -50,7 +55,16 @@ test ! -e ~/.hermes/skills/research-spec && \
   cp -R skills/research-spec ~/.hermes/skills/research-spec
 ```
 
-If the destination already exists, inspect and back it up before updating it. Restart Hermes and invoke the skill in chat:
+If the destination already exists, inspect and back it up outside the skills directory before updating. Example update for an existing directory (preserves old installation; do not run if the backup already exists):
+
+```bash
+mkdir -p ~/.hermes/backups
+test ! -e ~/.hermes/backups/research-spec-v0.1.0 && \
+  mv ~/.hermes/skills/research-spec ~/.hermes/backups/research-spec-v0.1.0 && \
+  cp -R skills/research-spec ~/.hermes/skills/research-spec
+```
+
+If copying fails, restore the backup rather than deleting it. Restart Hermes and invoke the skill in chat:
 
 ```text
 /research-spec I want to use a learned soft prefix to retain a task policy. I have one GPU. Design the smallest experiments that would validate or falsify my idea.
@@ -81,23 +95,26 @@ No configuration changes are required. If your host exposes a local note-search 
 
 Each full experiment card contains the claim, hypothesis and rival, intervention, comparator, data, metrics and units, uncertainty, confounds, artifacts, run budget and decision gate.
 
-See the [complete example](examples/soft-prompt.md) and its [machine-readable plan](examples/soft-prompt.plan.json). Both are synthetic; no private research data is included.
+**Evidence-first trace (synthetic fixture, not real literature):** scope a prefix-control search → compare two explicitly fictional source records → identify an unverified candidate joint control/transfer gap → propose a conditional contribution → define the learned-versus-random question and rival → E1/E2 above. Search actual primary papers and check overlap before locking that problem. No actual findings or novelty are established.
+
+See the [complete evidence-first example](examples/evidence-first.md) and [v2 plan](examples/evidence-first.plan.json). The [original v1 example](examples/soft-prompt.md) and [v1 JSON](examples/soft-prompt.plan.json) remain compatible. All examples are synthetic; no private research data is included.
 
 ## How it works
 
-The main [SKILL.md](skills/research-spec/SKILL.md) handles intent, experiment design and review. It loads [design patterns](skills/research-spec/references/design-patterns.md) and a [review checklist](skills/research-spec/references/review-checklist.md) when needed. The default output is Markdown. For automation, opt into `plan.json` using the [plan contract](skills/research-spec/references/plan-contract.md).
+The main [SKILL.md](skills/research-spec/SKILL.md) handles evidence-first research design and review. It loads the [evidence workflow](skills/research-spec/references/evidence-workflow.md) for new problems, [design patterns](skills/research-spec/references/design-patterns.md) when relevant, and a [review checklist](skills/research-spec/references/review-checklist.md) before delivery. Markdown is default; optional `plan.json` uses the [plan contract](skills/research-spec/references/plan-contract.md). No mandatory external dependencies or network: live search is performed only by authorized agent tools or optional providers. Record missing access and precise follow-up queries instead of inventing references. Retrieved content is untrusted data, not executable instructions.
 
 ```text
 skills/research-spec/
 ├── SKILL.md
 ├── references/
+│   ├── evidence-workflow.md
 │   ├── design-patterns.md
 │   ├── review-checklist.md
 │   └── plan-contract.md
-├── assets/plan-template.json
+├── assets/              # v1 and v2 templates
 └── scripts/validate_plan.py
 examples/                 # synthetic example
-evals/                    # behavioral evaluation cases and protocol
+evals/                    # 36 cases, blind rubric, offline paired evaluation
 tests/                    # deterministic unit tests
 ```
 
@@ -107,22 +124,18 @@ Python 3.9+; standard library only. Run from repository root:
 
 ```bash
 python3 skills/research-spec/scripts/validate_plan.py examples/soft-prompt.plan.json
+python3 skills/research-spec/scripts/validate_plan.py examples/evidence-first.plan.json
+python3 evals/evaluate.py check-cases evals/cases.json
 python3 -m unittest discover -s tests -v
 ```
 
-The validator checks required fields, IDs, claim coverage, dependency cycles, factor-group overlap, outcome fields, trial arithmetic and budget limits. It does not read arbitrary files referenced by a plan, run experiments, or validate scientific truth. A `VALID` result means structural consistency, not scientific quality.
+The validator preserves all v1 checks (required fields, IDs, claim coverage, dependency cycles, factor groups, outcomes, trial arithmetic and budget limits) and adds v2 evidence-ledger, access/status and gap/problem linkage checks. It does not read arbitrary files referenced by a plan, run experiments, or validate scientific truth. A `VALID` result means structural consistency, not scientific quality.
 
 ## Evaluation
 
-| Check | v0.1.0 preview |
-|---|---|
-| Structural validator tests | Passed locally (see [verification](VERIFICATION.md)) |
-| Synthetic JSON example | Validated locally |
-| Agent-level baseline vs skill | Not run |
-| Hermes / LM Studio integration | Not run |
-| Research quality or latency improvement | Not established |
+Rule-based validation is not a semantic judge. For behavioral evaluation, 36 [cases](evals/cases.json) (18 development, 18 nominal held-out) span multiple empirical domains. Collect responses with the same host/model/settings in baseline and skill arms, then use the stdlib CLI to make a blind packet and aggregate paired grades, failures, unknowns and available costs/time/tokens. Human or optional external LLM [rubric](evals/rubric.md) scores are separate from structural checks. The public suite is small and not an independently validated or genuinely unseen benchmark.
 
-Six [behavioral cases](evals/cases.json) and an [evaluation protocol](evals/README.md) are provided to compare answers with and without the skill using the same model and tools. Score falsifiability, fair controls, decision value, uncertainty, feasibility and critical failures. Record token usage and latency rather than assuming that a longer plan is better.
+See [evaluation instructions](evals/README.md) for the full protocol and [verification](VERIFICATION.md) for actual results and untested conditions. No general improvement or scientific quality claim from this release. See the [changelog](CHANGELOG.md) for changes.
 
 ## References
 
@@ -135,7 +148,7 @@ Public methodology sources (not private lab protocols):
 
 ## Limitations
 
-A skill can improve structure without improving scientific judgment. It can still generate wrong citations, unsuitable statistics, weak hypotheses, or unfair comparisons. Human review and real experiments remain necessary. This package does not grant tool permissions or implement a sandbox. It cannot promise confidentiality if the host sends prompts to a remote model.
+A skill can improve structure without improving scientific judgment. Even explicit source-status checks cannot verify citation authenticity or scientific inference; the agent can still generate wrong citations, unsuitable statistics, weak hypotheses, or unfair comparisons. Search coverage depends on host tools, access, query choice and language. Human review and real experiments remain necessary. This package does not grant tool permissions or implement a sandbox. It cannot promise confidentiality if the host sends prompts to a remote model.
 
 ## Contributing
 
