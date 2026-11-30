@@ -10,7 +10,7 @@ Base: remote main after the v0.1.0 release and its subsequent README edit. Befor
 - Both legacy and v2 synthetic plan examples passed structural validation; `python evals/evaluate.py check-cases evals/cases.json` — 36 cases, 18 development + 18 nominal held-out. Cases are not passed model tests.
 - Package checks: skill frontmatter/version, CLI versions, relative links, v1/v2 template shapes and synthetic ledger status. No mandatory dependencies. ZIP archive generated from staged source tree passed integrity check; the extracted archive passed all 70 tests and v2 example validation.
 - Independent code review identified unsupported trend anchoring and cross-packet grade reuse; corrections require verified gap-linked trend evidence, unique blind IDs and packet digest; tests also prevent pooling mixed settings and separate host-observed critical flags from answer judgments.
-- CI is configured for Python 3.9, 3.11 and 3.14. Consult the actual PR/main checks for remote execution; a workflow definition is not a CI result.
+- CI is configured for Python 3.9, 3.11 and 3.14 on Ubuntu 24.04. The first feature-branch run passed 3.11 and 3.14 but failed during 3.9 setup because Ubuntu 26.04 (ubuntu-latest) has no 3.9 distribution; no 3.9 tests ran in that job. The runner was pinned to 24.04 after checking the official Python versions manifest. Consult the actual PR/main checks for final remote execution; a workflow definition is not a CI result.
 
 ### Real host/inference tests (bounded, 2026-11-30)
 
