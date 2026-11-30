@@ -1,0 +1,127 @@
+{
+  "title": "REPLACE",
+  "question": "REPLACE",
+  "scope": "REPLACE",
+  "assumptions": [],
+  "evidence": [],
+  "novelty": "REPLACE",
+  "claims": [
+    {
+      "id": "C1",
+      "hypothesis": "REPLACE",
+      "rival": "REPLACE",
+      "falsifier": "REPLACE"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "claims": [
+        "C1"
+      ],
+      "stage": "pilot",
+      "priority": "required",
+      "depends_on": [],
+      "question": "REPLACE",
+      "why": "REPLACE",
+      "scientific": [
+        "REPLACE"
+      ],
+      "nuisance": [],
+      "fixed": [
+        "REPLACE"
+      ],
+      "conditions": "REPLACE",
+      "comparator": "REPLACE",
+      "data": "REPLACE",
+      "analysis": "REPLACE",
+      "confounds": "REPLACE",
+      "artifacts": "REPLACE",
+      "predictions": {
+        "hypothesis": "REPLACE",
+        "rival": "REPLACE"
+      },
+      "metric": {
+        "name": "REPLACE",
+        "unit": "REPLACE",
+        "direction": "higher",
+        "criterion": "REPLACE"
+      },
+      "configurations": 2,
+      "seeds": 1,
+      "runs": 2,
+      "outcomes": {
+        "supportive": "REPLACE",
+        "contradictory": "REPLACE",
+        "inconclusive": "REPLACE"
+      },
+      "gate": "REPLACE"
+    }
+  ],
+  "budget": {
+    "max_runs": null,
+    "gpu_hours": null,
+    "notes": "REPLACE"
+  },
+  "review": {
+    "status": "needs-redesign",
+    "issues": [],
+    "changes": [],
+    "limitations": [
+      "REPLACE"
+    ]
+  },
+  "next_action": "REPLACE",
+  "schema_version": 2,
+  "related_work": {
+    "topic": "REPLACE",
+    "scope": "REPLACE",
+    "questions": [
+      "REPLACE"
+    ],
+    "inclusion": [
+      "REPLACE"
+    ],
+    "exclusion": [
+      "REPLACE"
+    ],
+    "search_status": "not-run",
+    "searches": [
+      {
+        "id": "Q1",
+        "date": "REPLACE",
+        "provider": "REPLACE",
+        "query": "REPLACE",
+        "status": "not-run",
+        "notes": "REPLACE"
+      }
+    ],
+    "sources": [],
+    "comparisons": [],
+    "trends": [],
+    "gaps": [
+      {
+        "id": "G1",
+        "description": "REPLACE",
+        "status": "unverified",
+        "evidence_ids": [],
+        "counterevidence_ids": [],
+        "overlap_check": "REPLACE",
+        "uncertainty": "REPLACE"
+      }
+    ],
+    "novelty_status": "unverified",
+    "limitations": [
+      "REPLACE"
+    ],
+    "problem": {
+      "status": "provisional",
+      "gap_id": "G1",
+      "contribution": "REPLACE",
+      "relative_to": [],
+      "claim_ids": [
+        "C1"
+      ]
+    }
+  }
+}
